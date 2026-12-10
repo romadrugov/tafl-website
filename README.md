@@ -1,2 +1,3 @@
-# tafl-website
-Official TAFL Club website
+# TAFL Club website
+
+Official multilingual static site. Source: `docs/`. Publish via Settings → Pages → Deploy from a branch → `main` / `docs`. Set custom domain `taflclub.com` only after verifying the domain in GitHub account settings. Configure DNS at the registrar, then enable HTTPS. Relative links work on the default Pages URL as well as the custom domain. Legal text is based on the app's current in-app notices; confirm data retention and deletion procedures before submitting to stores. The Android download button links to the application's releases (pre-release APKs). No analytics, ads, or third-party scripts on this website. Add actual product screenshots later; current hero is a vector illustration of the Brandubh starting position. Do not publish a fabricated app-ads.txt: add the actual AdMob publisher record when assigned.
