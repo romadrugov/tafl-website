@@ -31,3 +31,9 @@ Use the Google Cloud project that owns the existing Supabase Web OAuth client (t
 - Add genuine app-ads.txt after AdMob provides the actual publisher ID; do not publish a dummy record. Update privacy disclosures and Data safety before shipping ads.
 
 References: https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification ; https://support.google.com/googleplay/android-developer/answer/10144311 ; https://support.google.com/googleplay/android-developer/answer/13327111 .
+
+## 2026-12-10 progress
+
+- Android 0.20.8.4 adds localized official site and in-app account-deletion request link; CI and device QA pending.
+- [Account deletion backend plan](ACCOUNT-DELETION-PLAN.md): actual schema and foreign key inventory, no production mutation.
+- [Data safety draft](DATA-SAFETY-DRAFT.md) and [localized Play listing](PLAY-STORE-LISTING.md) ready for review.
