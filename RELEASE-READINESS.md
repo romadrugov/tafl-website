@@ -37,3 +37,6 @@ References: https://developers.google.com/identity/protocols/oauth2/production-r
 - Android 0.20.8.4 adds localized official site and in-app account-deletion request link; CI and device QA pending.
 - [Account deletion backend plan](ACCOUNT-DELETION-PLAN.md): actual schema and foreign key inventory, no production mutation.
 - [Data safety draft](DATA-SAFETY-DRAFT.md) and [localized Play listing](PLAY-STORE-LISTING.md) ready for review.
+
+## December 11 — self-service deletion
+App 0.20.13 and the website implement self-service deletion. Add the three account-deletion page URLs to Supabase Auth redirect allowlist if not already present. Verify an independent Google account through both website and Android before marking store readiness complete.

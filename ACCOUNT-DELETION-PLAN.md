@@ -1,4 +1,4 @@
-# Account deletion — backend implementation plan (not deployed)
+# Account deletion — initial backend plan (historical)
  
 Read-only inventory of production project nzwzqodtaizvdvrafdul on 2026-12-10. No rows, secrets or user identifiers were retrieved or modified. Do not run ad hoc destructive queries against production.
 
@@ -39,3 +39,6 @@ Foreign keys inspected: direct_invites.new_room_id and invites.source_id/new_roo
 6. Finalize privacy policy and response process (including actual retention/deletion times and exceptions) and only then declare the workflow operational in Google Play.
 
 No destructive migration or production test is included. The account-deletion request button and backend completion are separate milestones.
+
+## Implementation update — December 11, 2026
+Backend migration and authenticated deletion function deployed in TAFL project. The app and website use the same verified-owner endpoint. Disposable transaction fixtures passed for cleanup, opponent preservation and stale-user rejection. The website requires exact OAuth redirect allowlisting for https://taflclub.com/delete-account/, https://taflclub.com/ru/delete-account/, and https://taflclub.com/es/delete-account/. Real Google sign-in and hard-delete end-to-end device QA remain required. No real accounts were deleted in implementation testing.

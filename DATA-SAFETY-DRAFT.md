@@ -16,3 +16,5 @@ Google basic OAuth identity scopes are intended; confirm Data Access screen. Fir
 Do not mark deletion implemented merely because a request page exists. Do not infer that every provider is a data recipient for Google Play's sharing definition; review the policy's service-provider exceptions.
 
 References: https://support.google.com/googleplay/android-developer/answer/10787469 ; https://support.google.com/googleplay/android-developer/answer/13327111
+
+December 11 update: self-service deletion implemented in app and website source; verified backend cleanup with disposable transactional fixtures. Complete production OAuth and actual disposable account QA before final submission. Retained anonymized opponent history, provider logs/backups and offline device copies must be disclosed.
