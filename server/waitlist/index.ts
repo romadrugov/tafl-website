@@ -3,7 +3,7 @@ const origins=new Set(["https://taflclub.com","https://www.taflclub.com"]);
 const platforms=new Set(["android","ios","web"]),locales=new Set(["en","ru","es"]),sources=new Set(["threads","instagram","reddit","facebook","x","discord","telegram","google","direct"]);
 Deno.serve(async req=>{
  const origin=req.headers.get("origin")||"";
- const headers={"Content-Type":"application/json","Cache-Control":"no-store","Vary":"Origin",...(origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"content-type"}:{})};
+ const headers={"Content-Type":"application/json","Cache-Control":"no-store","Vary":"Origin",...(origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"content-type, authorization, apikey"}:{})};
  const reply=(code:number,ok=false)=>new Response(JSON.stringify({ok}),{status:code,headers});
  if(!origins.has(origin))return reply(403);
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});

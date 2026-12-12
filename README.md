@@ -4,3 +4,5 @@ Waitlist: isolated private schema, server-only RPC, public POST edge endpoint wi
 Next: full web app using shared game engine and online services, separate route, not this mini challenge.
 
 Browser test: install pinned Playwright 1.51.1, run scripts/test-landing-browser.mjs. The mocked signup test does not write production data. Screenshots are uploaded as CI artifacts.
+
+The edge gateway verifies the legacy public anon JWT. This is public client material, not authorization to read or write the database directly; the server-only RPC is separately restricted. Origin checks are not bot authentication.
