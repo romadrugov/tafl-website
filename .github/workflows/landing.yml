@@ -1,7 +1,7 @@
 name: Landing checks
 on:
   push:
-    branches: [landing-0.2, landing-0.3, main]
+    branches: [landing-0.2, landing-0.3, landing-0.4, main]
   workflow_dispatch:
 permissions:
   contents: read
