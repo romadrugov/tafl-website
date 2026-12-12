@@ -24,7 +24,7 @@ try{
   await cell(0).click();assert(await page.locator('#next-challenge').isVisible());await page.locator('#next-challenge').click();
   await cell(11).click();await cell(18).click();assert.equal(await cell(17).locator('.piece').count(),0);await page.locator('#next-challenge').click();
   assert.equal(await page.locator('#challenge-count').textContent(),'3 / 3');
-  await cell(33).click();await cell(34).click();await page.waitForFunction(()=>document.querySelector('.cell[data-cell="34"] .king')&&document.querySelector('.cell.last:not([data-cell="34"])'));
+  await cell(33).click();await cell(34).click();await page.waitForFunction(()=>document.querySelector('#board').getAttribute('aria-busy')==='false');
   await cell(34).click();const exit=page.locator('.cell.goal.legal').first();await exit.click();assert(await page.locator('#next-challenge').isVisible());
   await page.locator('#reset').click();assert(!(await page.locator('#next-challenge').isVisible()));
   let calls=0;
