@@ -6,3 +6,5 @@ Next: full web app using shared game engine and online services, separate route,
 Browser test: install pinned Playwright 1.51.1, run scripts/test-landing-browser.mjs. The mocked signup test does not write production data. Screenshots are uploaded as CI artifacts.
 
 The edge gateway verifies the legacy public anon JWT. This is public client material, not authorization to read or write the database directly; the server-only RPC is separately restricted. Origin checks are not bot authentication.
+
+Landing 0.3: default light theme with persistent sun/moon controls, identical Android board and piece appearance, and three engine-validated challenges (escape in one, capture as black, forced escape in two). Engine snapshot is pinned to Android commit 5a924e0472c7cd814a5cfdc497a39d2894def133; re-sync intentionally with future engine changes. Dedicated account deletion page remains reachable from support/privacy and Play Console, not the promotional footer. Waitlist unchanged.
