@@ -21,12 +21,14 @@ try{
   await page.locator('[data-theme-choice="light"]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
   const cell=i=>page.locator('.cell[data-cell="'+i+'"]');
   assert(await cell(0).evaluate(e=>e.classList.contains('legal')));
-  await cell(0).click();assert(await page.locator('#next-challenge').isVisible());await page.locator('#next-challenge').click();
+  await cell(0).click();assert(await page.locator('#challenge-success').isVisible());assert(await page.locator('#next-challenge').isVisible());assert(await page.locator('#board').evaluate(e=>e.inert));assert(await page.locator('#next-challenge').evaluate(e=>document.activeElement===e));if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'-success.png',fullPage:true});await page.locator('#next-challenge').click();assert(!(await page.locator('#challenge-success').isVisible()));
   await cell(11).click();await cell(18).click();assert.equal(await cell(17).locator('.piece').count(),0);await page.locator('#next-challenge').click();
   assert.equal(await page.locator('#challenge-count').textContent(),'3 / 3');
   await cell(33).click();await cell(34).click();await page.waitForFunction(()=>document.querySelector('#board').getAttribute('aria-busy')==='false');
-  await cell(34).click();const exit=page.locator('.cell.goal.legal').first();await exit.click();assert(await page.locator('#next-challenge').isVisible());
+  await cell(34).click();const exit=page.locator('.cell.goal.legal').first();await exit.click();assert(await page.locator('#challenge-success').isVisible());assert(await page.locator('#success-join').isVisible());assert(!(await page.locator('#next-challenge').isVisible()));assert.equal(await page.locator('#success-join').getAttribute('href'),'#join');await page.locator('#success-again').click();assert.equal(await page.locator('#challenge-count').textContent(),'1 / 3');
   await page.locator('#reset').click();assert(!(await page.locator('#next-challenge').isVisible()));
+  await cell(1).click();assert(!(await page.locator('#challenge-success').isVisible()));assert(await page.locator('#challenge-retry').isVisible());await page.locator('#challenge-retry').click();assert(!(await page.locator('#challenge-retry').isVisible()));
+  await page.locator('[data-theme-choice="dark"]').click();await cell(0).click();assert(await page.locator('#challenge-success').isVisible());if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'-dark-success.png',fullPage:true});await page.locator('#reset').click();assert(!(await page.locator('#challenge-success').isVisible()));await page.locator('[data-theme-choice="light"]').click();
   let calls=0;
   await page.route('**/functions/v1/tafl-waitlist',async route=>{calls++;const data=route.request().postDataJSON();assert.deepEqual(data.platforms,['android','ios']);assert.equal(data.locale,lang);assert.equal(data.consent,true);assert.equal(data.email,'qa@example.invalid');await route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}',headers:{'Access-Control-Allow-Origin':'*'}})});
   await page.locator('#submit').click();assert.equal(calls,0);
