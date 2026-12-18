@@ -47,3 +47,13 @@
 
 /* Failed attempts use the same board-local result card as successful ones. */
 .failure-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#f0d9d2;color:#a63730}.failure-mark svg{width:28px;height:28px}:root[data-theme=dark] .failure-mark{background:#51302c;color:#f0a59c}@media(max-width:360px){.failure-mark{width:36px;height:36px}.failure-mark svg{width:22px;height:22px}}
+
+/* Mobile release links under the browser CTA */
+.platforms-preview{flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:20px;font-size:14px}
+.platforms-preview strong{flex-basis:100%;font-size:13px;font-weight:500}
+.platforms-preview a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 15px;color:var(--cream);font-weight:700}
+.platforms-preview a:hover,.platforms-preview a:focus-visible{border-color:currentColor}
+.platforms-preview a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#join{scroll-margin-top:16px}
+.platform-option input:checked+span::after{content:"✓";font-weight:800}
+@media(max-width:480px){.platforms-preview{margin-top:15px}.hero-actions .primary{width:100%}.platforms-preview a{flex:1;justify-content:center}}

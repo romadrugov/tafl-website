@@ -7,8 +7,35 @@ const E=vm.runInNewContext(readFileSync('docs/assets/tafl-engine.js','utf8')+'\n
 const a=E.makeState(0),b=E.makeState(1),c=E.makeState(2);assert.equal(E.positions.length,3);assert.deepEqual(Array.from(E.escapeMoves(a.b),m=>Array.from(m)),[[3,0]]);assert.equal(E.play(a,[3,0]).state.success,true);assert.equal(E.play(b,[11,18]).state.success,true);assert.equal(E.play(b,[11,12]).state.success,false);assert.equal(E.escapeMoves(c.b).length,0);
 const winning=E.engine.moves(c.b,2).filter(m=>{const r=E.engine.apply(c.b,m);return !r.win&&E.engine.moves(r.b,1).length&&E.engine.moves(r.b,1).every(q=>{const z=E.engine.apply(r.b,q);return !z.win&&E.escapeMoves(z.b).length})});assert.deepEqual(Array.from(winning,m=>Array.from(m)),[[33,34]]);const r=E.play(c,[33,34]);assert(r.opponent);assert.equal(E.play(r.opponent,E.escapeMoves(r.opponent.b)[0]).state.success,true);
 for(const path of ['docs/index.html','docs/ru/index.html','docs/es/index.html']){const s=readFileSync(path,'utf8');assert.match(s,/data-theme="light"/);assert.equal((s.match(/data-theme-choice="/g)||[]).length,2);assert.doesNotMatch(s,/href="#challenge"|href="delete-account\/"|Brandubh <span/)}console.log('Three verified engine puzzles, theme and minimal navigation passed.');
-for(const path of ['docs/index.html','docs/ru/index.html','docs/es/index.html']){const s=readFileSync(path,'utf8');assert.match(s,/id="challenge-success"[^>]*hidden/);assert.equal((s.match(/id="next-challenge"/g)||[]).length,1);assert.match(s,/id="success-join" href="#join" hidden/)}
+for(const path of ['docs/index.html','docs/ru/index.html','docs/es/index.html']){const s=readFileSync(path,'utf8');assert.match(s,/id="challenge-success"[^>]*hidden/);assert.equal((s.match(/id="next-challenge"/g)||[]).length,1);assert.match(s,/id="success-join" href="https:\/\/play\.taflclub\.com\/" hidden/)}
 
 for(const path of ['docs/index.html','docs/ru/index.html','docs/es/index.html']){const s=readFileSync(path,'utf8');assert.doesNotMatch(s,/id="challenge-count"|value="web"/);assert.doesNotMatch(s,/id="reset"|class="challenge-bottom"/);assert.match(s,/id="challenge-failure"[^>]*hidden/);assert.equal((s.match(/id="challenge-retry"/g)||[]).length,1)}assert.match(js,/selected=-1/);assert.match(js,/const won=!locked&&state.done&&state.success/);
 
 assert.match(js,/const lost=!locked&&state.done&&!state.success/);assert.match(js,/board.inert=won\|\|lost/);
+
+for(const path of ['docs/index.html','docs/ru/index.html','docs/es/index.html']){
+ const html=readFileSync(path,'utf8');
+ assert.equal(html.split('href="https://play.taflclub.com/"').length-1,3);
+ for(const os of ['android','ios']){
+  assert(html.includes('href="#join" data-platform="'+os+'"'));
+  assert(html.includes('type="radio" required name="platform" value="'+os+'"'));
+ }
+}
+// Exercise the real submit handler with an isolated transport. Never write test emails.
+for(const locale of ['en','ru','es']){
+ let chosen=[],sent=[],events={},field={},message={classList:{toggle(){}}};
+ const form={addEventListener:(k,h)=>events[k]=h,querySelector:()=>field,reportValidity:()=>true,reset:()=>{chosen=[]}};
+ const document={getElementById:id=>({waitlist:form,'form-status':message,submit:{}}[id]),querySelectorAll:()=>[]};
+ const FormData=class{getAll(){return chosen}get(k){return {email:'test@example.invalid',consent:'on',website:''}[k]}};
+ const fetch=async(_,req)=>{sent.push(JSON.parse(req.body));return {ok:true,json:async()=>({ok:true})}};
+ vm.runInNewContext(js.slice(js.indexOf('const copy='),js.indexOf('const locale='))+'\nconst words=copy[locale];\n'+js.slice(js.indexOf('const form='),js.lastIndexOf('})();')),
+ {locale,document,FormData,fetch,AbortSignal,URLSearchParams,location:{search:'?utm_source=direct'}});
+ for(const platforms of [[],['web'],['android','ios'],['android'],['ios']]){
+  chosen=platforms;
+  await events.submit({preventDefault(){}});
+  if(platforms.length===1&&platforms[0]!=='web')assert(message.textContent.includes(platforms[0]==='ios'?'iOS':'Android'));
+ }
+ assert.deepEqual(sent.map(x=>x.platforms),[['android'],['ios']]);
+ assert(sent.every(x=>x.consent&&x.locale===locale));
+}
+console.log('Web links and isolated Android/iOS submissions passed in three locales.');
