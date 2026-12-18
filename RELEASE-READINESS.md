@@ -5,7 +5,7 @@
 Use the Google Cloud project that owns the existing Supabase Web OAuth client (the console screenshot indicates `tafl-club`; verify the client before editing). Do not alter the separate Firebase project or replace working OAuth credentials.
 
 - App name: TAFL Club
-- Support and developer email: drugov.ro@gmail.com
+- Support and developer email: support.taflclub@gmail.com
 - Homepage: https://taflclub.com/
 - Privacy: https://taflclub.com/privacy/
 - Terms: https://taflclub.com/terms/

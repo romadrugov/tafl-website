@@ -4,7 +4,7 @@ Read-only inventory of production project nzwzqodtaizvdvrafdul on 2026-12-10. No
 
 ## Current request path
 
-Android profile settings (0.20.8.4+) → localized HTTPS account deletion page → email request to drugov.ro@gmail.com. The path is a request mechanism, not self-service deletion. Verify identity before processing; never accept a six-digit public ID, nickname or email alone as proof. Do not ask for tokens or passwords.
+Android profile settings (0.20.8.4+) → localized HTTPS account deletion page → email request to support.taflclub@gmail.com. The path is a request mechanism, not self-service deletion. Verify identity before processing; never accept a six-digit public ID, nickname or email alone as proof. Do not ask for tokens or passwords.
 
 ## Inventory and planned cleanup
 
