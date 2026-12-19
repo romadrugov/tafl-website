@@ -5,7 +5,7 @@ grant usage on schema tafl_waitlist to service_role;
 create table tafl_waitlist.entries (
  email text primary key check (length(email) between 3 and 254 and email=lower(email)),
  android boolean not null default false, ios boolean not null default false, web boolean not null default false,
- locale text not null check(locale in ('en','ru','es')),
+ locale text not null check(locale in ('en','ru','es','de','fr','sv','nb','da','pl','uk')),
  source text not null check(source in ('threads','instagram','reddit','facebook','x','discord','telegram','google','direct')),
  created_at timestamptz not null default now(), consent_at timestamptz not null default now(),
  consent_version text not null default '2026-12-12',
@@ -22,7 +22,7 @@ create function public.tafl_waitlist_join(p_email text,p_android boolean,p_ios b
 returns boolean language plpgsql security invoker set search_path=pg_catalog,tafl_waitlist as $$
 declare n integer; h timestamptz:=date_trunc('hour',clock_timestamp());
 begin
- if p_email is null or length(p_email)>254 or p_email<>lower(p_email) or p_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' or not(coalesce(p_android,false) or coalesce(p_ios,false) or coalesce(p_web,false)) or p_locale not in ('en','ru','es') or p_source not in ('threads','instagram','reddit','facebook','x','discord','telegram','google','direct') or p_bucket !~ '^[a-f0-9]{64}$' then raise exception 'invalid signup'; end if;
+ if p_email is null or length(p_email)>254 or p_email<>lower(p_email) or p_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' or not(coalesce(p_android,false) or coalesce(p_ios,false) or coalesce(p_web,false)) or p_locale not in ('en','ru','es','de','fr','sv','nb','da','pl','uk') or p_source not in ('threads','instagram','reddit','facebook','x','discord','telegram','google','direct') or p_bucket !~ '^[a-f0-9]{64}$' then raise exception 'invalid signup'; end if;
  insert into tafl_waitlist.rate_limits values ('global:'||h::text,h,1) on conflict(bucket) do update set requests=tafl_waitlist.rate_limits.requests+1 where tafl_waitlist.rate_limits.requests<120 returning requests into n;
  if n is null then return false; end if;
  insert into tafl_waitlist.rate_limits values (p_bucket||':'||h::text,h,1) on conflict(bucket) do update set requests=tafl_waitlist.rate_limits.requests+1 where tafl_waitlist.rate_limits.requests<8 returning requests into n;

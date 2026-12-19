@@ -1,6 +1,6 @@
 // Public opt-in signup; no account creation, list access, email or other privileged operations.
 const origins=new Set(["https://taflclub.com","https://www.taflclub.com"]);
-const platforms=new Set(["android","ios","web"]),locales=new Set(["en","ru","es"]),sources=new Set(["threads","instagram","reddit","facebook","x","discord","telegram","google","direct"]);
+const platforms=new Set(["android","ios","web"]),locales=new Set(["en","ru","es","de","fr","sv","nb","da","pl","uk"]),sources=new Set(["threads","instagram","reddit","facebook","x","discord","telegram","google","direct"]);
 Deno.serve(async req=>{
  const origin=req.headers.get("origin")||"";
  const headers={"Content-Type":"application/json","Cache-Control":"no-store","Vary":"Origin",...(origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"content-type, authorization, apikey"}:{})};

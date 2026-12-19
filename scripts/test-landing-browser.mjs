@@ -8,7 +8,7 @@ const server=createServer((req,res)=>{try{const pathname=new URL(req.url,'http:/
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined});mkdirSync('landing-preview',{recursive:true});
 try{
- for(const lang of ['en','ru','es'])for(const [w,h] of [[1440,900],[768,1024],[390,844],[320,740]]){
+ for(const lang of ["en","ru","es","de","fr","sv","nb","da","pl","uk"])for(const [w,h] of [[1440,900],[768,1024],[390,844],[320,740]]){
   const page=await browser.newPage({viewport:{width:w,height:h},reducedMotion:w===1440||w===390?'no-preference':'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url+(lang==='en'?'/':'/'+lang+'/'));
   assert.equal(await page.locator('.cell').count(),49);
@@ -44,5 +44,5 @@ try{
   assert.equal(calls,2);assert.deepEqual(errors,[]);
   await page.goto(url+(lang==='en'?'/':'/'+lang+'/'));if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'.png',fullPage:true});await page.close();
  }
- console.log('12 responsive browser checks: three puzzles and both themes, form validation, submission, no overflow.');
+ console.log('40 responsive browser checks: three puzzles and both themes, form validation, submission, no overflow.');
 }finally{await browser.close();server.close()}
