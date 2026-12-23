@@ -28,7 +28,7 @@ for(const locale of ["en","ru","es","de","fr","sv","nb","da","pl","uk"]){
  const document={getElementById:id=>({waitlist:form,'form-status':message,submit:{}}[id]),querySelectorAll:()=>[]};
  const FormData=class{getAll(){return chosen}get(k){return {email:'test@example.invalid',consent:'on',website:''}[k]}};
  const fetch=async(_,req)=>{sent.push(JSON.parse(req.body));return {ok:true,json:async()=>({ok:true})}};
- vm.runInNewContext(js.slice(js.indexOf('const copy='),js.indexOf('const locale='))+'\nconst words=copy[locale];\n'+js.slice(js.indexOf('const form='),js.lastIndexOf('})();')),
+ vm.runInNewContext(js.slice(js.indexOf('const copy='),js.indexOf('const locale='))+'\nconst words=copy[locale];\n'+js.slice(js.indexOf('const form='),js.indexOf('})();',js.indexOf('const form='))),
  {locale,document,FormData,fetch,AbortSignal,URLSearchParams,location:{search:'?utm_source=direct'}});
  for(const platforms of [[],['web'],['android','ios'],['android'],['ios']]){
   chosen=platforms;
