@@ -39,3 +39,15 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(button.disabled)r
 })();
 // Dismiss the native language disclosure without swallowing outside clicks.
 (()=>{const picker=document.querySelector('details.langs');if(!picker)return;document.addEventListener('pointerdown',event=>{if(picker.open&&!picker.contains(event.target))picker.open=false;});document.addEventListener('focusin',event=>{if(picker.open&&!picker.contains(event.target))picker.open=false;});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus();}});})();
+
+/* The same mountains as in the game, drawn behind the first screen. */
+(()=>{
+ const box=document.createElement("div");box.id="landscape";box.setAttribute("aria-hidden","true");let size="";
+ const ridge=(seed,W,base,amp,H)=>{let s=seed;const rnd=()=>(s=s*16807%2147483647)/2147483647,left=-W*.1,right=W*1.1,peaks=Array.from({length:Math.round(W*1.2/170)+4},()=>({x:left+rnd()*(right-left),h:(.35+rnd()*.65)*amp,w:55+rnd()*105})),f=rnd()*9;let d="";for(let x=left;x<=right;x+=10){let y=0;for(const p of peaks)y=Math.max(y,p.h*Math.exp(-Math.pow(Math.abs(x-p.x)/p.w,1.35)));y+=amp*.05*Math.sin(x*.031+f)+amp*.028*Math.sin(x*.083+f*2);d+=(d?"L":"M")+x.toFixed(0)+" "+(base-y).toFixed(1)}return d+"L"+right+" "+(base+H*.34)+"L"+left+" "+(base+H*.34)+"Z"};
+ function draw(){
+  const W=box.clientWidth,H=box.clientHeight,wide=W>900;if(!W||size===W+"x"+H)return;size=W+"x"+H;
+  const base=H*.66,rows=[[11,base-H*.03,H*.25],[29,base+H*.02,H*.2],[53,base+H*.075,H*.15],[97,base+H*.13,H*.085]];
+  box.innerHTML='<svg viewBox="0 0 '+W+" "+H+'"><defs>'+rows.map((q,i)=>'<linearGradient id="ridge'+i+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+(q[1]-q[2])+'" y2="'+(q[1]+H*.07)+'"><stop offset="0" style="stop-color:var(--ridge'+i+')"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient>').join("")+'</defs><circle class="sun" cx="'+W*(wide?.5:.84)+'" cy="'+H*(wide?.2:.225)+'" r="'+Math.min(W,H)*(wide?.085:.1)+'"/>'+rows.map((q,i)=>'<path class="ridge" style="--drift:'+(46-i*9)+"s;--far:"+(i+1)*6+'px" d="'+ridge(q[0],W,q[1],q[2],H)+'" fill="url(#ridge'+i+')"/>').join("")+"</svg>";
+ }
+ document.body.prepend(box);draw();addEventListener("resize",draw);
+})();
