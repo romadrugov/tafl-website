@@ -20,3 +20,5 @@ Check backlog without exposing addresses:
 ## Landing localization
 
 Each of the ten app languages has a static homepage, self-canonical, reciprocal hreflang links and sitemap entry. New locales use explicitly labeled English legal/support documents; EN/RU/ES retain their existing localized documents. Puzzle and signup copy are localized. The locale allowlist is shared by the edge endpoint and database; apply `server/waitlist/locale-expansion.sql` once on existing deployments before publishing the expanded pages. Deploy the updated `server/waitlist/index.ts` retaining JWT verification. No change to platform consent or alerts.
+
+Landing 0.4: the look of the game (rice paper, honey board drawn as crossings of thin lines, ink buttons, seal red). The landscape is drawn by the last block of landing.js and hidden from assistive technology. Raise the ?v= numbers in all ten pages when an asset changes.
