@@ -1,0 +1,47 @@
+/* Guides. Loaded after site.css. */
+.guide .doc{max-width:820px}
+.guide .doc p,.guide .doc li{font-size:17px;line-height:1.7;overflow-wrap:break-word}
+.guide .doc p+p{margin-top:12px}
+.guide .doc .updated{font-size:13px;color:var(--muted)}
+.guide .doc .lead{font-size:20px;line-height:1.55}
+.guide .doc section{margin-top:44px;clear:both}
+.guide .doc section::after{content:"";display:block;clear:both}
+.guide .doc h1{line-height:1.12;letter-spacing:-.035em}
+.guide .doc h2{font-size:27px;line-height:1.2;margin-bottom:14px}
+.guide .doc h3{font-size:19px;margin:24px 0 6px}
+.guide .doc ul,.guide .doc ol{padding-left:22px;margin:14px 0}
+.guide .doc li+li{margin-top:8px}
+.guide .doc article a:not(.btn){color:var(--accent);font-weight:650;text-underline-offset:3px}
+.guide .doc .btn{color:#fff5e4;font-size:16px;margin-top:6px}
+.guide .nav{gap:20px;flex-wrap:wrap}
+.guide .nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.guide .nav .play{color:var(--accent)}
+.diagram{width:300px;margin:4px 0 18px 30px;float:right;clear:right}
+.diagram.big{width:360px}
+.diagram svg{width:100%;background:#d9b483;border-radius:18px}
+.diagram figcaption{font-size:14px;line-height:1.45;color:var(--muted);margin-top:9px}
+.diagram .q{fill:#efd19c}.diagram .q.special{fill:#c48f50}
+.diagram .dot{fill:#a8321a}
+.diagram .b circle{fill:#2a2420}
+.diagram :is(.w,.k) circle{fill:#fffaf0;stroke:#b79c74;stroke-width:1.2}
+.diagram .k circle{stroke:#a8321a;stroke-width:2.2}
+.diagram .k path{fill:none;stroke:#a8321a;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.diagram .from{opacity:.32}
+.diagram .go{fill:none;stroke:#1f6f5c;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.diagram .x{fill:none;stroke:#c8321a;stroke-width:4;stroke-linecap:round}
+.diagram text{font:700 12px system-ui,sans-serif;fill:#6d4c2c;text-anchor:middle}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.guide .doc article .cards a{display:block;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);text-decoration:none;color:var(--ink);font-weight:400}
+.guide .doc article .cards a:hover{border-color:var(--accent)}
+.guide .doc .cards h2{font-size:21px;margin-bottom:6px}.guide .doc .cards p{font-size:15px;line-height:1.5;color:var(--muted)}
+.table{overflow-x:auto;margin:6px 0 18px;border:1px solid var(--line);border-radius:16px}
+.table table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+.table th,.table td{text-align:left;padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.table thead th{border-top:0;font-size:13px;color:var(--muted)}
+.guide .doc .sources li{font-size:15px}
+@media(max-width:700px){
+ .diagram,.diagram.big{float:none;width:100%;max-width:360px;margin:6px auto 20px}
+ .cards{grid-template-columns:1fr}
+ .guide .nav{justify-content:flex-start;gap:8px 16px}
+ .guide .doc h2{font-size:24px}
+}

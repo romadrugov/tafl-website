@@ -1,0 +1,9 @@
+/* "How the game works" on the home pages. Colours come from landing.css. */
+.home-guides{padding-block:0 64px}
+.home-guides h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.03em}
+.home-guides-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin-top:20px}
+.home-guides-text p{color:var(--muted);line-height:1.65}
+.home-guides nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.home-guides nav a{border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700}
+.home-guides nav a:hover{border-color:currentColor}
+@media(max-width:800px){.home-guides-text{grid-template-columns:1fr}.home-guides{padding-bottom:44px}}

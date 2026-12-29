@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test-landing.mjs
+      - run: node scripts/build-guides.mjs --check
+      - run: node scripts/test-guides.mjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - name: Browser checks
         run: |
