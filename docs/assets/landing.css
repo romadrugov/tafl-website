@@ -64,18 +64,24 @@
 /* Language picker: match the theme control and give each option room. */
 .langs summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:39px;min-width:66px;padding:7px 12px;font-size:13px;border-radius:10px}.langs summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px}.langs[open] summary::after{transform:rotate(225deg);margin-top:3px}.langs nav{min-width:184px;padding:6px}.langs:not([open]) nav{display:none}.langs a{padding:9px 12px;font-size:14px;line-height:1.4}.langs summary:hover{background:var(--panel)}@media(max-width:650px){.langs summary{min-height:36px;min-width:60px;padding:6px 9px;gap:7px}}
 
-/* The look of the game: rice paper, honey wood, ink and seal red, one landscape. */
-:root{--bg:#e4d8c1;--panel:#f2eadb;--cream:#2a2019;--muted:#5f4d39;--gold:#97321c;--line:#cbb998;--ink:#2a2019;--action:#2b211b;--action-ink:#f6ecdb;--action-over:#43342a;--soft:#dacbb0;--tray:#d8ae71;--wire:#86582acc;--rim:#a67742;--seal:#97290f;--ridge0:#cdbd9f;--ridge1:#b9a583;--ridge2:#9a8463;--ridge3:#776148;--sun:#b9452a}
-:root[data-theme=dark]{--bg:#1d1713;--panel:#2a221c;--cream:#f2e8d9;--muted:#bba893;--gold:#eb8e6e;--line:#4b3f34;--ink:#2a1d14;--action:#ebddc6;--action-ink:#2a1d14;--action-over:#f7ecd9;--soft:#3a3027;--tray:#94704f;--wire:#5f4329cc;--rim:#6b4d33;--seal:#ffe6c4;--ridge0:#2c241e;--ridge1:#372d25;--ridge2:#46392f;--ridge3:#57473a;--sun:#c25a3c}
+/* The look of the game: linen, honey wood, barn red, one northern fjord. */
+:root{--bg:#e4d8c1;--panel:#f2eadb;--cream:#2a2019;--muted:#5f4d39;--gold:#97321c;--line:#cbb998;--ink:#2a2019;--action:#2b211b;--action-ink:#f6ecdb;--action-over:#43342a;--soft:#dacbb0;--tray:#d8ae71;--rim:#a67742;--seal:#97290f;--cell:#edcd98;--cell-goal:#c48f50;--cell-last:#e2ad80;--cell-sel:#d5926c;--ridge0:#a9ac9c;--ridge1:#7f8878;--ridge3:#46503f;--mist:#d3ccb6;--water:#b9bba8;--snow:#f6f0e2;--shade:#3d4a4226;--sun:#dd9a45;--night:0;--ship:#4a3423;--sail:#f4ead7;--sail2:#a8452c}
+:root[data-theme=dark]{--bg:#1d1713;--panel:#2a221c;--cream:#f2e8d9;--muted:#bba893;--gold:#eb8e6e;--line:#4b3f34;--ink:#2a1d14;--action:#ebddc6;--action-ink:#2a1d14;--action-over:#f7ecd9;--soft:#3a3027;--tray:#94704f;--rim:#6b4d33;--seal:#ffe6c4;--cell:#a9835f;--cell-goal:#6f4f35;--cell-last:#c6a37d;--cell-sel:#dfc09a;--ridge0:#37393a;--ridge1:#2c3231;--ridge3:#151a16;--mist:#262523;--water:#28302f;--snow:#8f9a96;--shade:#0b0f1040;--sun:#e8dcc0;--night:1;--ship:#0f0c0a;--sail:#b9a88c;--sail2:#8a3a26}
 body{position:relative;overflow-x:hidden}.top{border:0}
 h1,.join h2{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.035em}
 h1{font-size:clamp(42px,5.2vw,76px);line-height:1.04}h1 .accent{font-style:normal;font-weight:800}
 #landscape{position:absolute;inset:0 0 auto;height:min(980px,112vh);z-index:-1;overflow:hidden;pointer-events:none}
 #landscape svg{width:100%;height:100%;max-width:none}
-#landscape .sun{fill:var(--sun);animation:sunUp 1.6s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes sunUp{from{transform:translateY(120px)}}
-@keyframes ridgeDrift{from{transform:translateX(calc(var(--far)*-1))}to{transform:translateX(var(--far))}}
-#landscape .ridge{animation:ridgeDrift var(--drift) ease-in-out infinite alternate}
+#landscape .sceneSun{animation:sunUp 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes sunUp{from{opacity:0}}
+.sceneSun circle{fill:var(--sun)}
+.sceneNight{opacity:var(--night)}.sceneStars{fill:#f2e8d9;opacity:.45}
+@keyframes sceneLights{from{opacity:.35;transform:translateX(-14px)}to{opacity:1;transform:translateX(14px)}}
+.sceneNight>path{animation:sceneLights var(--turn) ease-in-out infinite alternate}
+.sceneGlints{fill:none;stroke:var(--snow);stroke-width:1.6;stroke-linecap:round;opacity:.7}
+@keyframes sceneSail{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+.sceneShip{animation:sceneSail 280s linear -122s infinite}
+.shipHull{fill:var(--ship)}.shipSail{fill:var(--sail)}.shipStripe{fill:var(--sail2)}
 :root[data-theme] .primary,:root[data-theme] .hero .primary,:root[data-theme] .email-row .primary,:root[data-theme] .success-card .primary{background:var(--action);color:var(--action-ink);border-radius:27px;border-color:transparent}
 :root[data-theme] .primary:hover,:root[data-theme] .hero .primary:hover,:root[data-theme] .email-row .primary:hover{background:var(--action-over)}
 :root[data-theme] .theme-switch,:root[data-theme] .langs summary{border-color:transparent;background:var(--soft);border-radius:14px}
@@ -88,20 +94,20 @@ h1{font-size:clamp(42px,5.2vw,76px);line-height:1.04}h1 .accent{font-style:norma
 :root[data-theme] .join{background:var(--soft);border:0;color:var(--cream)}:root[data-theme] .join-copy p,:root[data-theme] .consent,:root[data-theme] #form-status{color:var(--muted)}
 :root[data-theme] .platform-option span,:root[data-theme] .email-row input{background:var(--panel);border-color:transparent;color:var(--cream);border-radius:16px}
 :root[data-theme] .platform-option input:checked+span{background:var(--panel);color:var(--cream);border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
-/* Stones stand on the crossings of thin lines. */
+/* Every stone has its own rounded cell. */
 .board{position:relative;border:0;padding:1.5%;border-radius:18px;background:var(--tray);box-shadow:0 5px 0 var(--rim),0 14px 28px #2a1c0a33;overflow:visible}
-.board::before{content:"";position:absolute;inset:calc(1.5% + 97%/14);margin:-.75px;pointer-events:none;background:linear-gradient(90deg,var(--wire) 1.5px,transparent 0) 0 0/calc((100% - 1.5px)/6) 100%,linear-gradient(var(--wire) 1.5px,transparent 0) 0 0/100% calc((100% - 1.5px)/6)}
-.board .cell.sq,.board .cell.sq.alt{background:transparent;border:0;border-radius:30%}
-.board .cell.sq.last{background:#97321c26}.board .cell.sq.sel,.board .cell.sq.legal:hover{background:#97321c3d;box-shadow:none}
-:root[data-theme=dark] .board .cell.sq.last{background:#ffd9a82e}:root[data-theme=dark] .board .cell.sq:is(.sel,.legal:hover){background:#ffd9a852}
-.board .squareIcon{color:var(--seal);opacity:1;border-radius:0}.board .squareIcon *{display:none}
-.board .squareIcon.cornerMark{background:radial-gradient(circle,currentColor 0 11%,var(--tray) 12% 33%,currentColor 34% 38%,transparent 39%)}
-.board .squareIcon.throneMark{inset:0;width:100%;height:100%;background:radial-gradient(circle,var(--tray) 0 14%,currentColor 15% 18%,var(--tray) 19% 30%,currentColor 31% 34%,transparent 35%)}
+.board .cell.sq,.board .cell.sq.alt{background:var(--cell);background-clip:padding-box;border:1px solid transparent;border-radius:17%}
+.board .cell.sq:has(>.squareIcon){background-color:var(--cell-goal)}
+.board .cell.sq.last{background-color:var(--cell-last)}.board .cell.sq.sel,.board .cell.sq.legal:hover{background-color:var(--cell-sel);box-shadow:none}
+.board .squareIcon{color:var(--seal);opacity:1;border-radius:0}
 .board-frame .cell.sq .piece.black,.board-frame .capture-ghost.black{background:radial-gradient(circle at 50% 22%,#423934,#1d1917 70%);border-color:transparent;box-shadow:0 2px 5px #3b281055}
 .board-frame .cell.sq .piece:is(.white,.king),.board-frame .capture-ghost:is(.white,.king){background:radial-gradient(circle at 50% 22%,#fffdf8,#ece0cc 78%);border-color:transparent;box-shadow:0 2px 5px #3b281055}
 .board-frame .cell.sq .piece.king,.board-frame .capture-ghost.king{color:#a8321a;box-shadow:inset 0 0 0 2px #a8321a,0 2px 5px #3b281055}
 .move-dot{background:#97321c;box-shadow:none}:root[data-theme=dark] .move-dot{background:#ffe6c4}
-.challenge-success{inset:0;border-radius:18px}.success-card{border:0}:root[data-theme] .success-check{background:var(--sun);color:#fff4e2}
+.challenge-success{inset:0;border-radius:18px}.success-card{border:0}:root[data-theme] .success-check{background:var(--gold);color:var(--action-ink)}
 @media(max-width:650px){h1{font-size:clamp(40px,11vw,60px)}.challenge{border-radius:22px}}
 @media(prefers-reduced-motion:reduce){#landscape *{animation:none!important}}
-.intro{color:var(--cream)}#landscape .ridge{opacity:.75}
+.intro{color:var(--cream)}
+/* Mist keeps the text readable over the mountains. */
+#landscape::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 36% at 24% 56%,color-mix(in srgb,var(--bg) 82%,transparent) 45%,transparent)}
+@media(max-width:900px){#landscape::after{background:color-mix(in srgb,var(--bg) 62%,transparent)}}
