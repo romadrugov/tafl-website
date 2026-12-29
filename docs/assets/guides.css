@@ -20,8 +20,7 @@
 .diagram.big{width:360px}
 .diagram svg{width:100%;background:#d9b483;border-radius:18px}
 .diagram figcaption{font-size:14px;line-height:1.45;color:var(--muted);margin-top:9px}
-.diagram .q{fill:#f0d6aa}.diagram .q.z{fill:#e8c995}
-.diagram .ring{fill:none;stroke:#a8321a;stroke-width:2.2}
+.diagram .q{fill:#efd19c}.diagram .q.special{fill:#c48f50}
 .diagram .dot{fill:#a8321a}
 .diagram .b circle{fill:#2a2420}
 .diagram :is(.w,.k) circle{fill:#fffaf0;stroke:#b79c74;stroke-width:1.2}

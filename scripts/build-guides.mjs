@@ -34,7 +34,7 @@ for(const [k,v] of Object.entries(STATS))assert.equal(v.reduce((a,b)=>a+b),48,k)
 // on: pieces (1 black, 2 white, 3 king). want: [captures, winner].
 const ring=Object.fromEntries(['C5','E5','B4','F4','C3','E3','D2','D7'].map(c=>[c,1]));
 const BOARDS={
- start:{k:'brandubh',en:'The starting position of Brandubh. The rings mark the throne and the four corners.',ru:'Начальная позиция брандуба. Кольцами отмечены трон и четыре угла.'},
+ start:{k:'brandubh',en:'The starting position of Brandubh. The dark squares are the throne and the four corners.',ru:'Начальная позиция брандуба. Тёмные клетки — это трон и четыре угла.'},
  move:{k:'brandubh',on:{B5:1,D4:3,E3:2},go:['B5','E5'],want:[0,0],en:'The black piece slides along the row from B5 to E5.',ru:'Чёрная фишка проходит по горизонтали с B5 на E5.'},
  capture:{k:'brandubh',on:{C5:1,D5:2,E7:1,D3:3},go:['E7','E5'],want:[1,0],en:'Black moves from E7 to E5 and captures the white piece on D5.',ru:'Чёрные ходят с E7 на E5 и захватывают белую фишку на D5.'},
  safe:{k:'brandubh',on:{B5:1,D5:1,C7:2,D4:3},go:['C7','C5'],want:[0,0],en:'White moves to C5, between two black pieces. Nothing is captured.',ru:'Белые встают на C5 между двумя чёрными. Захвата нет.'},
@@ -61,8 +61,7 @@ function board(id,lang){
   if(d.fork)for(const m of e.moves(r.b,1)){const q=e.apply(r.b,m),k=q.b.indexOf(3);assert(q.win!==1&&k>=0&&Array.from(e.dest(q.b,k)).some(i=>e.goal(i)),id+': Black can answer with '+m)}
  }
  const x=i=>P+(i%n+.5)*S,y=i=>P+(Math.floor(i/n)+.5)*S;let s='';
- for(let i=0;i<n*n;i++)s+=`<rect class="q${(i%n+Math.floor(i/n))%2?' z':''}" x="${x(i)-S/2+1}" y="${y(i)-S/2+1}" width="${S-2}" height="${S-2}" rx="7"/>`;
- for(let i=0;i<n*n;i++){if(e.isThrone(i)||e.corner&&e.goal(i))s+=`<circle class="ring" cx="${x(i)}" cy="${y(i)}" r="13"/>`}
+ for(let i=0;i<n*n;i++)s+=`<rect class="q${e.isThrone(i)||e.corner&&e.goal(i)?' special':''}" x="${x(i)-S/2+1}" y="${y(i)-S/2+1}" width="${S-2}" height="${S-2}" rx="7"/>`;
  for(const c of d.marks||[])s+=`<circle class="dot" cx="${x(at(c))}" cy="${y(at(c))}" r="5"/>`;
  const man=(i,p,cls='')=>`<g class="${p===1?'b':p===3?'k':'w'}${cls}" transform="translate(${x(i)} ${y(i)})"><circle r="14.5"/>${p===3?`<path d="${CROWN}" transform="scale(.42) translate(-24 -23)"/>`:''}</g>`;
  b.forEach((p,i)=>{if(p)s+=man(i,p,i===from?' from':'')});

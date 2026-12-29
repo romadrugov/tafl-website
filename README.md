@@ -21,8 +21,8 @@ Check backlog without exposing addresses:
 
 Each of the ten app languages has a static homepage, self-canonical, reciprocal hreflang links and sitemap entry. New locales use explicitly labeled English legal/support documents; EN/RU/ES retain their existing localized documents. Puzzle and signup copy are localized. The locale allowlist is shared by the edge endpoint and database; apply `server/waitlist/locale-expansion.sql` once on existing deployments before publishing the expanded pages. Deploy the updated `server/waitlist/index.ts` retaining JWT verification. No change to platform consent or alerts.
 
-Landing 0.4: the look of the game (rice paper, honey board drawn as crossings of thin lines, ink buttons, seal red). The landscape is drawn by the last block of landing.js and hidden from assistive technology. Raise the ?v= numbers in all ten pages when an asset changes.
-
 ## Guides
 
 Rules, variants, strategy and history in EN and RU live in scripts/guides. After editing them run `node scripts/build-guides.mjs`: it writes docs/learn, docs/rules, docs/variants, docs/strategy, docs/history, their docs/ru copies, the "How the game works" section of the ten home pages and the sitemap entries. Do not edit the generated parts by hand. Diagram moves are played through the engine during the build. Checks: `node scripts/build-guides.mjs --check` and `node scripts/test-guides.mjs`. docs/ads.txt only declares the seller; no ads are shown on the site.
+
+Landing 0.4: the look of the game (rice paper, honey board drawn as cells, ink buttons, seal red). The landscape is drawn by the last block of landing.js and hidden from assistive technology. Raise the ?v= numbers in all ten pages when an asset changes.

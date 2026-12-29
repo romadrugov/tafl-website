@@ -1,7 +1,7 @@
 // Engine and visual marks are shared with TAFL Club Android (source commit 5a924e0472c7cd814a5cfdc497a39d2894def133).
 const LandingChallenges=(()=>{
 const engine=Engine("brandubh",2),positions=[{"board":"0003010001200100020100012001000200000000000001000","side":2,"goal":"escape","limit":1},{"board":"0000010000010000120000000200000320000100000100000","side":1,"goal":"capture","limit":1},{"board":"0201000001000000000000000000010003010000100020000","side":2,"goal":"escape","limit":2}];
-const crown="M10 13L17 21L24 8L31 21L38 13L34 32H14Z M14 38H34",throne="M24 5L43 24L24 43L5 24Z M24 15L33 24L24 33L15 24Z",corner="M7 39V7H39M13 33V13H33M19 27V19H27";
+const crown="M10 13L17 21L24 8L31 21L38 13L34 32H14Z M14 38H34",throne="M20.5 9.5Q24 6 27.5 9.5L38.5 20.5Q42 24 38.5 27.5L27.5 38.5Q24 42 20.5 38.5L9.5 27.5Q6 24 9.5 20.5Z M22 18.5Q24 16.5 26 18.5L29.5 22Q31.5 24 29.5 26L26 29.5Q24 31.5 22 29.5L18.5 26Q16.5 24 18.5 22Z",corner="M11 37V25A14 14 0 0 1 25 11H37M19 37V27A8 8 0 0 1 27 19H37";
 function icon(path,kind,rotation=0){return '<svg class="'+kind+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="'+(kind==='pieceIcon'?3:2.1)+'" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate('+rotation+' 24 24)"><path d="'+path+'"/></g></svg>'}
 function marker(i){if(engine.isThrone(i))return icon(throne,"squareIcon throneMark");if(engine.C.includes(i)){const x=i%7,y=Math.floor(i/7),a=x===0?(y===0?0:270):(y===0?90:180);return icon(corner,"squareIcon cornerMark",a)}return ""}
 function escapeMoves(b){const k=b.indexOf(3);if(k<0)return [];return engine.dest(b,k).filter(i=>engine.goal(i)).map(i=>[k,i])}
