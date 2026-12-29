@@ -40,14 +40,41 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(button.disabled)r
 // Dismiss the native language disclosure without swallowing outside clicks.
 (()=>{const picker=document.querySelector('details.langs');if(!picker)return;document.addEventListener('pointerdown',event=>{if(picker.open&&!picker.contains(event.target))picker.open=false;});document.addEventListener('focusin',event=>{if(picker.open&&!picker.contains(event.target))picker.open=false;});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus();}});})();
 
-/* The same mountains as in the game, drawn behind the first screen. */
+/* The same northern fjord as in the game, drawn behind the first screen. */
 (()=>{
+// A northern fjord: snowy mountains, still water with a longship, a spruce shore. At night, northern lights.
+function sceneArt(W,H,water){
+ const seeded=s=>()=>(s=s*16807%2147483647)/2147483647,path=pts=>pts.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join('')+'Z',L=-W*.35,R=W*1.35,deep=H*.16;
+ const fade=(id,color,from,to,end='--bg')=>'<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+from+'" y2="'+to+'"><stop offset="0" style="stop-color:var('+color+')"/><stop offset="1" style="stop-color:var('+end+')"/></linearGradient>';
+ const range=(seed,high,wide,fill)=>{
+  const rnd=seeded(seed);let d='',shade='',snow='';
+  for(let x=L;x<R;x+=wide*(.95+rnd()*.75)){
+   const h=high*(.5+rnd()*.5),w=wide*(.8+rnd()*.5),j=()=>(rnd()-.5)*.1,p=(a,b)=>[x+a*w,water-b*h],top=p(0,1),l1=p(-.27+j(),.7),l2=p(-.55+j(),.36+j()),r1=p(.2+j(),.74),r2=p(.52+j(),.38+j()),down=a=>[x+a*w,water+deep];
+   d+=path([down(-1.1),p(-1,0),l2,l1,top,r1,r2,p(1,0),down(1.1)]);
+   shade+=path([top,r1,r2,p(1,0),down(1.1),down(.2),p(.16,0),p(-.02,.3),p(.13,.52),p(-.03,.78)]);
+   snow+=path([top,r1,p(.1,.68),p(.05,.76),p(-.04,.62),p(-.11,.73),p(-.19,.63),l1]);
+  }
+  return '<g class="sceneRidge"><path d="'+d+'" fill="url(#'+fill+')"/><path d="'+shade+'" style="fill:var(--shade)"/><path d="'+snow+'" style="fill:var(--snow)"/></g>';
+ };
+ const ground=x=>water+H*.15-H*.07*Math.min(1.4,Math.abs(x/W-.5)*2)**2-H*.006*Math.sin(x*.017),rnd=seeded(71),spruce=(x,t)=>{const y=ground(x)+3,p=(a,b)=>[x+a*t,y-b*t];return path([p(-.04,0),p(-.04,.08),p(-.23,.08),p(-.1,.36),p(-.17,.36),p(-.07,.64),p(-.11,.64),p(0,1),p(.11,.64),p(.07,.64),p(.17,.36),p(.1,.36),p(.23,.08),p(.04,.08),p(.04,0)])};
+ let shore='M'+L+' '+water+H,trees='';for(let x=L;x<=R;x+=16)shore+='L'+x.toFixed(0)+' '+ground(x).toFixed(1);shore+='L'+R+' '+(water+H)+'Z';
+ for(let x=L;x<R;x+=H*(.012+rnd()*.03)){const edge=Math.min(1,Math.abs(x/W-.5)*2);if(rnd()<edge*1.25-.2)trees+=spruce(x,H*(.03+rnd()*.055)*(.6+edge*.5))}
+ let glints='';for(let i=0;i<26;i++){const y=water+H*(.012+rnd()**1.5*.11),x=L+rnd()*(R-L),l=W*(.02+rnd()*.07);glints+='M'+x.toFixed(0)+' '+y.toFixed(0)+'h'+l.toFixed(0)}
+ const lights=(y,h,f,id)=>{let a='',b='';for(let x=-48;x<=W+72;x+=24){const t=x/W*6.3,q=y+Math.sin(t*1.1+f)*H*.045+Math.sin(t*2.7+f*2)*H*.018;a+=(a?'L':'M')+x+' '+q.toFixed(1);b='L'+x+' '+(q-h*(.75+.25*Math.sin(t*1.9+f))).toFixed(1)+b}return '<path style="--turn:'+(13+f*4)+'s" d="'+a+b+'Z" fill="url(#'+id+')"/>'};
+ let stars='';for(let i=0;i<46;i++)stars+='<circle cx="'+(rnd()*W).toFixed(0)+'" cy="'+(rnd()*water*.8).toFixed(0)+'" r="'+(.5+rnd()*.8).toFixed(1)+'"/>';
+ const glow=(id,color)=>'<linearGradient id="'+id+'" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="'+color+'" stop-opacity="0"/><stop offset=".12" stop-color="'+color+'" stop-opacity=".42"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient>',r=Math.min(W,H)*.052,ship=Math.max(.62,Math.min(1.25,H/800));
+ return '<defs>'+fade('sceneFar','--ridge0',water-H*.24,water,'--mist')+fade('sceneNear','--ridge1',water-H*.13,water+H*.02,'--mist')+fade('sceneWater','--water',water,water+H*.2)+fade('sceneShore','--ridge3',water+H*.02,water+H*.25)+glow('sceneGreen','#6fcf9a')+glow('sceneTeal','#4fa8a0')+'</defs>'+
+ '<g class="sceneNight"><g class="sceneStars">'+stars+'</g>'+lights(H*.27,H*.24,.6,'sceneGreen')+lights(H*.2,H*.18,2.4,'sceneTeal')+'</g>'+
+ '<g class="sceneSun"><circle r="'+r*2.5+'" opacity=".13"/><circle r="'+r*1.65+'" opacity=".2"/><circle r="'+r+'"/></g>'+
+ range(1123,H*.27,H*.17,'sceneFar')+range(3571,H*.14,H*.14,'sceneNear')+
+ '<g class="sceneRidge"><rect x="'+L+'" y="'+water+'" width="'+(R-L)+'" height="'+H*2+'" fill="url(#sceneWater)"/><path class="sceneGlints" d="'+glints+'"/><g transform="translate(0 '+(water+H*.034)+') scale('+ship+')"><g class="sceneShip" style="--from:'+(-.1*W/ship)+'px;--to:'+(1.1*W/ship)+'px"><path class="shipSail" d="M-15-41Q0-37 15-41Q20-25 15-12Q0-7-15-12Q-10-26-15-41Z"/><path class="shipStripe" d="M-5-39.3Q0-38.6 5-39.3Q8-24 5-9.3Q0-8.6-5-9.3Q-1-25-5-39.3Z"/><path class="shipHull" d="M-1-46h2V-3H29Q37-6 37-18Q34-22 39-24Q43-20 41-15Q40 6 24 7H-24Q-38 6-40-16Q-41-22-36-21Q-37-6-29-3H-1Z"/><path class="sceneGlints" d="M-34 12h60M-18 17h42"/></g></g></g>'+
+ '<g class="sceneRidge"><path d="'+shore+trees+'" fill="url(#sceneShore)"/></g>';
+}
  const box=document.createElement("div");box.id="landscape";box.setAttribute("aria-hidden","true");let size="";
- const ridge=(seed,W,base,amp,H)=>{let s=seed;const rnd=()=>(s=s*16807%2147483647)/2147483647,left=-W*.1,right=W*1.1,peaks=Array.from({length:Math.round(W*1.2/170)+4},()=>({x:left+rnd()*(right-left),h:(.35+rnd()*.65)*amp,w:55+rnd()*105})),f=rnd()*9;let d="";for(let x=left;x<=right;x+=10){let y=0;for(const p of peaks)y=Math.max(y,p.h*Math.exp(-Math.pow(Math.abs(x-p.x)/p.w,1.35)));y+=amp*.05*Math.sin(x*.031+f)+amp*.028*Math.sin(x*.083+f*2);d+=(d?"L":"M")+x.toFixed(0)+" "+(base-y).toFixed(1)}return d+"L"+right+" "+(base+H*.34)+"L"+left+" "+(base+H*.34)+"Z"};
  function draw(){
   const W=box.clientWidth,H=box.clientHeight,wide=W>900;if(!W||size===W+"x"+H)return;size=W+"x"+H;
-  const base=H*.66,rows=[[11,base-H*.03,H*.25],[29,base+H*.02,H*.2],[53,base+H*.075,H*.15],[97,base+H*.13,H*.085]];
-  box.innerHTML='<svg viewBox="0 0 '+W+" "+H+'"><defs>'+rows.map((q,i)=>'<linearGradient id="ridge'+i+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+(q[1]-q[2])+'" y2="'+(q[1]+H*.07)+'"><stop offset="0" style="stop-color:var(--ridge'+i+')"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient>').join("")+'</defs><circle class="sun" cx="'+W*(wide?.5:.84)+'" cy="'+H*(wide?.2:.225)+'" r="'+Math.min(W,H)*(wide?.085:.1)+'"/>'+rows.map((q,i)=>'<path class="ridge" style="--drift:'+(46-i*9)+"s;--far:"+(i+1)*6+'px" d="'+ridge(q[0],W,q[1],q[2],H)+'" fill="url(#ridge'+i+')"/>').join("")+"</svg>";
+  box.innerHTML='<svg viewBox="0 0 '+W+" "+H+'">'+sceneArt(W,H,H*(wide?.7:.62))+"</svg>";
+  box.querySelector(".sceneSun").setAttribute("transform","translate("+W*(wide?.52:.84)+" "+H*(wide?.24:.225)+")");
  }
  document.body.prepend(box);draw();addEventListener("resize",draw);
 })();
