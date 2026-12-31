@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
-for(const path of ["docs/index.html","docs/ru/index.html","docs/es/index.html","docs/de/index.html","docs/fr/index.html","docs/sv/index.html","docs/nb/index.html","docs/da/index.html","docs/pl/index.html","docs/uk/index.html"]){const s=readFileSync(path,'utf8');assert.equal((s.match(/data-cell="/g)||[]).length,49);assert.equal((s.match(/name="platform"/g)||[]).length,2);assert.match(s,/name="consent" required/);assert.doesNotMatch(s,/github\.com|\.apk|Illustration of the starting position/);assert.match(s,/id="join"/);assert.match(s,/id="challenge"/);assert.match(s,/href="(?:\.\.\/)?privacy\//)}
+for(const path of ["docs/index.html","docs/ru/index.html","docs/es/index.html","docs/de/index.html","docs/fr/index.html","docs/sv/index.html","docs/nb/index.html","docs/da/index.html","docs/pl/index.html","docs/uk/index.html"]){const s=readFileSync(path,'utf8');assert.equal((s.match(/data-cell="/g)||[]).length,49);assert.equal((s.match(/name="platform"/g)||[]).length,1);assert.match(s,/name="consent" required/);assert.doesNotMatch(s,/github\.com|\.apk|Illustration of the starting position/);assert.match(s,/id="join"/);assert.match(s,/id="challenge"/);assert.match(s,/href="(?:\.\.\/)?privacy\//)}
 const js=readFileSync('docs/assets/landing.js','utf8');new vm.Script(js);assert.match(js,/data.ok===true/);assert.match(js,/credentials:"omit"/);assert.doesNotMatch(js,/service_role|SUPABASE_SERVICE_ROLE_KEY/);
 console.log('Landing locale, board, form and privacy contract passed.');
 
@@ -16,10 +16,9 @@ assert.match(js,/const lost=!locked&&state.done&&!state.success/);assert.match(j
 for(const path of ["docs/index.html","docs/ru/index.html","docs/es/index.html","docs/de/index.html","docs/fr/index.html","docs/sv/index.html","docs/nb/index.html","docs/da/index.html","docs/pl/index.html","docs/uk/index.html"]){
  const html=readFileSync(path,'utf8');
  assert.equal(html.split('href="https://play.taflclub.com/"').length-1,3);
- for(const os of ['android','ios']){
-  assert(html.includes('href="#join" data-platform="'+os+'"'));
-  assert(html.includes('type="radio" required name="platform" value="'+os+'"'));
- }
+ assert.equal(html.split('href="https://play.google.com/store/apps/details?id=com.taflclub"').length-1,2);
+ assert(html.includes('href="#join" data-platform="ios"'));
+ assert(html.includes('type="hidden" name="platform" value="ios"'));
 }
 // Exercise the real submit handler with an isolated transport. Never write test emails.
 for(const locale of ["en","ru","es","de","fr","sv","nb","da","pl","uk"]){
