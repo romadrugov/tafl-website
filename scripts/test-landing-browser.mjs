@@ -20,7 +20,7 @@ try{
   if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'-dark.png',fullPage:true});
   await page.locator('[data-theme-choice="light"]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
   const cell=i=>page.locator('.cell[data-cell="'+i+'"]');
-  assert.equal(await page.locator('.cell.sel,.cell.legal').count(),0);assert.equal(await page.locator('#challenge-count').count(),0);assert.equal(await page.locator('input[name="platform"]').count(),2);await cell(3).click();assert(await cell(0).evaluate(e=>e.classList.contains('legal')));
+  assert.equal(await page.locator('.cell.sel,.cell.legal').count(),0);assert.equal(await page.locator('#challenge-count').count(),0);assert.equal(await page.locator('input[name="platform"]').count(),1);await cell(3).click();assert(await cell(0).evaluate(e=>e.classList.contains('legal')));
   await cell(0).click();if(w===1440||w===390){assert(!(await page.locator('#challenge-success').isVisible()));assert.equal(await page.locator('#board').getAttribute('aria-busy'),'true')}await page.locator('#challenge-success').waitFor({state:'visible'});assert(await page.locator('#next-challenge').isVisible());assert(await page.locator('#board').evaluate(e=>e.inert));assert(await page.locator('#next-challenge').evaluate(e=>document.activeElement===e));if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'-success.png',fullPage:true});await page.locator('#next-challenge').click();assert(!(await page.locator('#challenge-success').isVisible()));
   await cell(11).click();await cell(18).click();await page.locator('#challenge-success').waitFor({state:'visible'});assert.equal(await cell(17).locator('.piece').count(),0);await page.locator('#next-challenge').click();
   assert.equal(await cell(33).locator('.king').count(),1);
@@ -30,18 +30,17 @@ try{
   await cell(3).click();await cell(1).click();if(w===1440||w===390)assert(!(await page.locator('#challenge-failure').isVisible()));await page.locator('#challenge-failure').waitFor({state:'visible'});assert(!(await page.locator('#challenge-success').isVisible()));assert(await page.locator('#board').evaluate(e=>e.inert));assert(await page.locator('#challenge-retry').evaluate(e=>document.activeElement===e));if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'-failure.png',fullPage:true});await page.locator('#challenge-retry').click();assert(!(await page.locator('#challenge-failure').isVisible()));assert(!(await page.locator('#board').evaluate(e=>e.inert)));assert.equal(await cell(3).locator('.king').count(),1);assert.equal(await page.locator('.cell.sel,.cell.legal').count(),0);
   await page.locator('[data-theme-choice="dark"]').click();await cell(3).click();await cell(0).click();await page.locator('#challenge-success').waitFor({state:'visible'});if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'-dark-success.png',fullPage:true});await page.locator('#next-challenge').click();assert(!(await page.locator('#challenge-success').isVisible()));await cell(11).click();await cell(12).click();await page.locator('#challenge-failure').waitFor({state:'visible'});assert(!(await page.locator('#challenge-success').isVisible()));if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'-dark-failure.png',fullPage:true});await page.locator('#challenge-retry').click();assert.equal(await cell(11).locator('.black').count(),1);await page.locator('[data-theme-choice="light"]').click();
   let calls=0;
-  await page.route('**/functions/v1/tafl-waitlist',async route=>{calls++;const data=route.request().postDataJSON();assert.deepEqual(data.platforms,[calls===1?'android':'ios']);assert.equal(data.locale,lang);assert.equal(data.consent,true);assert.equal(data.email,'qa@example.invalid');await route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}',headers:{'Access-Control-Allow-Origin':'*'}})});
+  await page.route('**/functions/v1/tafl-waitlist',async route=>{calls++;const data=route.request().postDataJSON();assert.deepEqual(data.platforms,['ios']);assert.equal(data.locale,lang);assert.equal(data.consent,true);assert.equal(data.email,'qa@example.invalid');await route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}',headers:{'Access-Control-Allow-Origin':'*'}})});
   await page.locator('#submit').click();assert.equal(calls,0);
-  for(const os of ['android','ios']){
+  for(const os of ['ios']){
    await page.locator('[data-platform="'+os+'"]').click();
-   assert.equal(await page.locator('input[name="platform"]:checked').inputValue(),os);
    await page.locator('#email').fill('qa@example.invalid');
    await page.locator('[name="consent"]').check();
    await page.locator('#submit').click();
    await page.waitForFunction(()=>document.querySelector('#email').value==='');
-   assert((await page.locator('#form-status').textContent()).includes(os==='ios'?'iOS':'Android'));
+   assert((await page.locator('#form-status').textContent()).includes('iOS'));
   }
-  assert.equal(calls,2);assert.deepEqual(errors,[]);
+  assert.equal(calls,1);assert.deepEqual(errors,[]);
   await page.goto(url+(lang==='en'?'/':'/'+lang+'/'));if(w===1440||w===390)await page.screenshot({path:'landing-preview/'+lang+'-'+w+'.png',fullPage:true});await page.close();
  }
  console.log('40 responsive browser checks: three puzzles and both themes, form validation, submission, no overflow.');
